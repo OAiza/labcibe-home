@@ -30,7 +30,7 @@ const UnderConstruction = () => {
     };
 
     try {
-      const response = await fetch('http://examenprograb.runasp.net/api/Frauds', {
+      const response = await fetch('https://examenprograb.runasp.net/api/Frauds', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

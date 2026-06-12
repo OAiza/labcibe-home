@@ -19,7 +19,7 @@ const Reportes = () => {
     // Función para obtener los datos reales del Backend
     const fetchReportes = async () => {
       try {
-        const response = await fetch('http://examenprograb.runasp.net/api/Frauds');
+        const response = await fetch('https://examenprograb.runasp.net/api/Frauds');
         
         if (response.ok) {
           const data = await response.json();
