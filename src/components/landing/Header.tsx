@@ -9,7 +9,7 @@ const NAV_ITEMS: { id: string; label: string }[] = [
   { id: "about", label: "Acerca de" },
   { id: "research", label: "Investigación" },
   { id: "projects", label: "Proyectos" },
-  { id: "contact", label: "Contacto" },
+  { id: "contact", label: "Contacto" }
 ];
 
 const Header = () => {
@@ -57,7 +57,7 @@ const Header = () => {
         Saltar al contenido principal
       </a>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container xl:mx-auto lg:mx-2 px-1 sm:px-2 lg:px-4 ">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <a href="/" className="flex items-center gap-2 sm:gap-3 group">
@@ -89,7 +89,7 @@ const Header = () => {
           <nav className="hidden md:flex items-center gap-6">
             <button
               onClick={goHome}
-              className="text-foreground hover:text-primary transition-colors font-medium"
+              className="text-foreground hover:text-primary cursor-pointer hover:bg-gray-300 rounded p-0.5 transition-colors font-medium"
             >
               Inicio
             </button>
@@ -97,13 +97,19 @@ const Header = () => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-foreground hover:text-primary transition-colors font-medium"
+                className="text-foreground hover:text-primary hover:bg-gray-300 rounded p-0.5 cursor-pointer transition-colors font-medium"
               >
                 {item.label}
               </button>
             ))}
+            <button
+                onClick={() => navigate("/reportes")}
+                className="text-foreground hover:text-primary hover:bg-gray-300 rounded p-0.5 cursor-pointer transition-colors font-medium"
+              >
+                Reportes
+            </button>
             <Button
-              className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full font-semibold shadow-md hover:shadow-lg transition-all duration-300"
+              className="bg-primary hover:bg-primary/90  cursor-pointer text-primary-foreground rounded-full font-semibold shadow-md hover:shadow-lg transition-all duration-300"
               onClick={goToReportWizard}
             >
               Reportar fraude
@@ -113,7 +119,7 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2.5 rounded-lg hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="md:hidden p-2.5 cursor-pointer rounded-lg hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
@@ -144,13 +150,13 @@ const Header = () => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="text-left py-2 px-4 text-foreground hover:bg-muted rounded-lg transition-colors font-medium"
+                  className="text-left py-2 px-4 cursor-pointer text-foreground hover:bg-muted rounded-lg transition-colors font-medium"
                 >
                   {item.label}
                 </button>
               ))}
               <Button
-                className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold shadow-md hover:shadow-lg transition-all duration-300 w-full"
+                className="bg-secondary  cursor-pointer hover:bg-secondary/90 text-secondary-foreground font-semibold shadow-md hover:shadow-lg transition-all duration-300 w-full"
                 onClick={goToReportWizard}
               >
                 Reportar fraude

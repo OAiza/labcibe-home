@@ -30,7 +30,7 @@ const UnderConstruction = () => {
     };
 
     try {
-      const response = await fetch('https://localhost:7098/api/Frauds', {
+      const response = await fetch('http://examenprograb.runasp.net/api/Frauds', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -126,7 +126,12 @@ const UnderConstruction = () => {
               <div className="pt-4">
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md transition-colors"
+                  className="
+                  w-full sm:w-auto px-8 py-3 
+                  bg-blue-600 hover:bg-blue-700 
+                  text-white font-semibold rounded-lg
+                  cursor-pointer 
+                  shadow-md transition-colors"
                 >
                   Enviar reporte
                 </button>
